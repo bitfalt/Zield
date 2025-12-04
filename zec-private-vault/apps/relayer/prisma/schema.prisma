@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Deposit from Zcash to Aztec
+model Deposit {
+  id              String   @id @default(uuid())
+  status          String   @default("pending") // pending, confirming, minting, complete, failed
+  amount          String   // Amount in satoshis (string for precision)
+  shieldedAddress String   // Generated Zcash shielded address
+  memo            String   // Encrypted partial note data
+  aztecPublicKey  String?  // User's Aztec public key (optional, for partial notes)
+  
+  // Transaction hashes
+  zcashTxHash     String?
+  aztecTxHash     String?
+  
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  expiresAt       DateTime
+  completedAt     DateTime?
+  
+  // Error handling
+  errorMessage    String?
+  retryCount      Int      @default(0)
+}
+
+// Bridge between Aztec and Ztarknet
+model Bridge {
+  id              String   @id @default(uuid())
+  direction       String   // aztec-to-ztarknet or ztarknet-to-aztec
+  status          String   @default("pending") // pending, burning, confirming, minting, complete, failed
+  amount          String
+  
+  // Addresses
+  sourceAddress   String
+  destAddress     String
+  
+  // Transaction hashes
+  sourceTxHash    String?
+  destTxHash      String?
+  
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  completedAt     DateTime?
+  
+  // Error handling
+  errorMessage    String?
+  retryCount      Int      @default(0)
+}
+
+// Withdrawal from Aztec to Zcash
+model Withdrawal {
+  id                  String   @id @default(uuid())
+  status              String   @default("pending") // pending, redeeming, bridging, burning, sending, complete, failed
+  amount              String
+  zcashShieldedAddr   String   // Destination Zcash address
+  redeemShares        Boolean  @default(false) // Whether to redeem vault shares first
+  
+  // Transaction hashes
+  vaultTxHash         String?
+  bridgeTxHash        String?
+  aztecBurnTxHash     String?
+  zcashTxHash         String?
+  
+  // Timestamps
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  completedAt         DateTime?
+  
+  // Error handling
+  errorMessage        String?
+  retryCount          Int      @default(0)
+}
+
+// Track relayer hot wallet balances
+model RelayerBalance {
+  id        String   @id @default(uuid())
+  chain     String   @unique // zcash, aztec, ztarknet
+  balance   String
+  updatedAt DateTime @updatedAt
+}
+
+// Event log for audit trail
+model EventLog {
+  id          String   @id @default(uuid())
+  entityType  String   // deposit, bridge, withdrawal
+  entityId    String
+  eventType   String   // status_change, error, retry, etc.
+  data        String   // JSON serialized event data
+  createdAt   DateTime @default(now())
+}
+

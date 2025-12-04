@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 3%;
+    --foreground: 0 0% 98%;
+  }
+
+  * {
+    @apply border-vault-700;
+  }
+
+  body {
+    @apply bg-vault-950 text-vault-100;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative overflow-hidden bg-gradient-to-r from-zcash-500 to-zcash-600 
+           px-6 py-3 rounded-xl font-semibold text-vault-950
+           hover:from-zcash-400 hover:to-zcash-500 
+           transition-all duration-300 
+           shadow-lg shadow-zcash-500/20 hover:shadow-zcash-500/40
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-semibold 
+           bg-vault-800 text-vault-100 
+           border border-vault-600
+           hover:bg-vault-700 hover:border-vault-500
+           transition-all duration-300;
+  }
+
+  .btn-ghost {
+    @apply px-6 py-3 rounded-xl font-semibold 
+           text-vault-300 hover:text-vault-100 
+           hover:bg-vault-800/50
+           transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-vault-900/50 backdrop-blur-xl 
+           border border-vault-700/50 
+           rounded-2xl p-6
+           shadow-xl shadow-black/20;
+  }
+
+  .card-highlight {
+    @apply bg-gradient-to-br from-vault-800/80 to-vault-900/80 
+           backdrop-blur-xl 
+           border border-zcash-500/20 
+           rounded-2xl p-6
+           shadow-xl shadow-zcash-500/5;
+  }
+
+  .input {
+    @apply w-full bg-vault-800/50 border border-vault-600 
+           rounded-xl px-4 py-3
+           text-vault-100 placeholder-vault-500
+           focus:outline-none focus:border-zcash-500/50 focus:ring-2 focus:ring-zcash-500/20
+           transition-all duration-300;
+  }
+
+  .input-lg {
+    @apply input text-2xl font-semibold py-4;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-vault-400 mb-2;
+  }
+
+  .link {
+    @apply text-zcash-400 hover:text-zcash-300 underline underline-offset-4
+           transition-colors duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-500/20 text-amber-400 border border-amber-500/30;
+  }
+
+  .badge-error {
+    @apply badge bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+
+  .badge-info {
+    @apply badge bg-blue-500/20 text-blue-400 border border-blue-500/30;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-zcash-400 via-zcash-300 to-zcash-500 
+           bg-clip-text text-transparent;
+  }
+
+  /* Animated border */
+  .animated-border {
+    @apply relative;
+  }
+
+  .animated-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl;
+    padding: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      theme('colors.zcash.500'),
+      transparent
+    );
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: border-rotate 4s linear infinite;
+  }
+
+  @keyframes border-rotate {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+
+  /* Progress steps */
+  .step-indicator {
+    @apply flex items-center justify-center w-8 h-8 rounded-full 
+           text-sm font-semibold transition-all duration-300;
+  }
+
+  .step-pending {
+    @apply step-indicator bg-vault-700 text-vault-400;
+  }
+
+  .step-active {
+    @apply step-indicator bg-zcash-500 text-vault-950 animate-pulse;
+  }
+
+  .step-completed {
+    @apply step-indicator bg-emerald-500 text-white;
+  }
+
+  .step-failed {
+    @apply step-indicator bg-red-500 text-white;
+  }
+
+  /* Chain badges */
+  .chain-zcash {
+    @apply bg-zcash-500/20 text-zcash-400 border-zcash-500/30;
+  }
+
+  .chain-aztec {
+    @apply bg-aztec-primary/20 text-aztec-secondary border-aztec-primary/30;
+  }
+
+  .chain-ztarknet {
+    @apply bg-ztarknet-primary/20 text-ztarknet-secondary border-ztarknet-primary/30;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Glow effects */
+  .glow-zcash {
+    box-shadow: 0 0 20px theme('colors.zcash.500' / 30%),
+                0 0 40px theme('colors.zcash.500' / 20%);
+  }
+
+  .glow-aztec {
+    box-shadow: 0 0 20px theme('colors.aztec.primary' / 30%),
+                0 0 40px theme('colors.aztec.primary' / 20%);
+  }
+
+  .glow-ztarknet {
+    box-shadow: 0 0 20px theme('colors.ztarknet.primary' / 30%),
+                0 0 40px theme('colors.ztarknet.primary' / 20%);
+  }
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-vault-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-vault-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-vault-500;
+}
+
